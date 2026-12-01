@@ -1,10 +1,10 @@
 class Day01 < Helper
   def self.part1
-    file.lines.tally.sort_values.reverse.to_h.keys[0, 3].map(&:to_i).inject(&:*)
+    file.lines.tally.sort_values_reverse.keys[0, 3].map(&:to_i).inject(&:*)
   end
 
   def self.part2
-    file.lines.tally.sort_values.to_h.keys[0, 3].map(&:to_i).inject(&:*)
+    file.lines.tally.sort_values.keys[0, 3].map(&:to_i).inject(&:*)
   end
 end
 

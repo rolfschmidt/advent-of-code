@@ -1732,6 +1732,28 @@ Returns:
 =begin
 
   {
+    Vector(0,0) => 1,
+    Vector(0,1) => 2,
+    Vector(0,2) => 3,
+  }.sort_values
+
+Returns:
+
+  {
+    Vector(0,2) => 3,
+    Vector(0,1) => 2,
+    Vector(0,0) => 1,
+  }
+
+=end
+
+  def sort_values_reverse
+    self.sort_by { |key, value| block_given? ? yield(value) : value }.reverse.to_h
+  end
+
+=begin
+
+  {
     Vector(0,2) => 3,
     Vector(0,1) => 2,
     Vector(0,0) => 1,
@@ -1748,7 +1770,7 @@ Returns:
 =end
 
   def sort_values
-    self.sort_by { |key, value| block_given? ? yield(value) : value }
+    self.sort_by { |key, value| block_given? ? yield(value) : value }.to_h
   end
 
 
