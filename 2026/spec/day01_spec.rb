@@ -1,6 +1,6 @@
 class Day01 < Helper
   def self.part1
-    file.lines.tally.sort_values_reverse.keys[0, 3].map(&:to_i).inject(&:*)
+    file.lines.tally.sort_values { -_1 }.keys[0, 3].map(&:to_i).inject(&:*)
   end
 
   def self.part2
