@@ -8,7 +8,7 @@ class Day07 < Helper
   end
 
   def self.part1(part2 = false)
-    file.lines.map(&:numbers).sum do |nums|
+    file.lines.map(&:ints).sum do |nums|
       result = nums.shift
       next 0 if !calc(nums.dup, 0, result, part2)
 

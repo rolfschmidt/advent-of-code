@@ -1,6 +1,6 @@
 class Day09 < Helper
   def self.part1(part2 = false)
-    lines = file.split("\n").map(&:numbers)
+    lines = file.split("\n").map(&:ints)
 
     lines.map do |sequence|
       diff = [sequence]

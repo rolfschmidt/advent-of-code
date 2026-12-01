@@ -2,7 +2,7 @@ class Day14 < Helper
   def self.part1(part2 = false)
     map   = {}
     input = file
-    input.lines.map(&:numbers).each do |robot|
+    input.lines.map(&:ints).each do |robot|
       x, y, vx, vy = robot
 
       map[Vector.new(x, y)] ||= []

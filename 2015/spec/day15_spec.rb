@@ -1,6 +1,6 @@
 class Day15 < Helper
   def self.part1(part2 = false)
-    list   = file.split("\n").map(&:numbers)
+    list   = file.split("\n").map(&:ints)
     totals = {}
     list.each_with_index do |v, vi|
       (0..100).each do |r|

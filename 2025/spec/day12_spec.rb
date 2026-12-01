@@ -40,7 +40,7 @@ class Day12 < Helper
 
   def self.part1
     blocks  = file.blocks
-    regions = blocks.pop.lines.map(&:numbers).map { [null_set(_1[0], _1[1])] + _1[2..] }
+    regions = blocks.pop.lines.map(&:ints).map { [null_set(_1[0], _1[1])] + _1[2..] }
     shapes  = blocks.map { _1.lines[1..].to_lines }.map { shape_list(_1).sort_by(&:size).reverse }
 
     Parallel.map(regions) do |region|

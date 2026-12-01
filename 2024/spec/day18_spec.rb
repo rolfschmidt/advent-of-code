@@ -1,6 +1,6 @@
 class Day18 < Helper
   def self.part1(part2 = false)
-    bytes     = file.lines.map(&:numbers).map(&:to_vec)
+    bytes     = file.lines.map(&:ints).map(&:to_vec)
     grid_size = test? ? 6 : 70
     map       = Hash.init_map(grid_size)
 

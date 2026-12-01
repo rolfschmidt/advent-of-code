@@ -1,6 +1,6 @@
 class Day08 < Helper
   def self.part1
-    junctions = file.lines.map(&:numbers).map(&:to_vec3)
+    junctions = file.lines.map(&:ints).map(&:to_vec3)
     distances = junctions.combination(2).map do |ja, jb|
       [ja, jb, ja.euclidean(jb)]
     end.sort_by {|js| js[2] }

@@ -1,6 +1,6 @@
 class Day17 < Helper
   def self.parse_input(input)
-    data = input.blocks.map(&:lines).flatten.map(&:numbers).flatten
+    data = input.blocks.map(&:lines).flatten.map(&:ints).flatten
 
     [data.shift, data.shift, data.shift, data, data.join(',')]
   end

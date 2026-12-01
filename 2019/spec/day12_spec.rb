@@ -1,6 +1,6 @@
 class Day12 < Helper
   def self.part1
-    moons = file.lines.map(&:numbers).map do
+    moons = file.lines.map(&:ints).map do
       [_1.to_vec3, [0, 0, 0].to_vec3]
     end
     moons_orig = ddup(moons)

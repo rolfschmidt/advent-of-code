@@ -1,6 +1,6 @@
 class Day09 < Helper
   def self.part1
-    map     = file.lines.map(&:numbers).map(&:to_vec)
+    map     = file.lines.map(&:ints).map(&:to_vec)
     maxdist = map.combination(2).max_by do |pa, pb|
       pa.manhattan(pb)
     end
@@ -15,7 +15,7 @@ class Day09 < Helper
   # gave up, no math skills
   # yoinked, props to @Turilas, https://www.reddit.com/r/adventofcode/comments/1phywvn/comment/nt6f5fa
   def self.part2
-    edges = file.lines.map(&:numbers).map(&:to_vec)
+    edges = file.lines.map(&:ints).map(&:to_vec)
     pairs = edges.combination(2)
     lines = edges.each_cons(2)
 
