@@ -1729,6 +1729,28 @@ Returns:
     result
   end
 
+=begin
+
+  {
+    Vector(0,2) => 3,
+    Vector(0,1) => 2,
+    Vector(0,0) => 1,
+  }.sort_values
+
+Returns:
+
+  {
+    Vector(0,0) => 1,
+    Vector(0,1) => 2,
+    Vector(0,2) => 3,
+  }
+
+=end
+
+  def sort_values
+    self.sort_by { |key, value| block_given? ? yield(value) : value }
+  end
+
 
 =begin
 
