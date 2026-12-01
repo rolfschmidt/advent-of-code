@@ -5,7 +5,7 @@
 
 |  Year               |  ⭐   |  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Language &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  |
 |:-------------------:|:-----------:|:-------------:|
-|  [2026](2026/spec)  |    0/12     | Ruby          |
+|  [2026](2026/spec)  |    1/12     | Ruby          |
 |  [2025](2025/spec)  |    12/12    | Ruby          |
 |  [2024](2024/spec)  |    25/25    | Ruby          |
 |  [2023](2023/spec)  |    25/25    | Ruby          |
