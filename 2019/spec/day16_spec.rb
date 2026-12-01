@@ -2,7 +2,7 @@ class Day16 < Helper
   def self.part1
     pattern       = [0, 1, 0, -1]
     pattern_count = [1, 1, 1, 1]
-    nums          = file.chars.map(&:to_i)
+    nums          = file.chars.ints
 
     100.times do |round|
       phase = []
@@ -34,7 +34,7 @@ class Day16 < Helper
   end
 
   def self.part2
-    input = file.chars.map(&:to_i)
+    input = file.chars.ints
     offset = input[0,7].join.to_i
 
     nums = (input * 10_000)[offset..]

@@ -1,11 +1,11 @@
 class Day10 < Helper
   def self.part1(part2 = false, base_string = file)
-    lengths = base_string.split(",").map(&:to_i)
+    lengths = base_string.split(",").ints
     size = 256
     list = (0..size - 1).to_a
     skip = 0
     rounds = 1
-      
+
     if part2
       lengths = base_string.split('').map(&:ord)
       lengths += [17, 31, 73, 47, 23]
@@ -22,7 +22,7 @@ class Day10 < Helper
           ri = (ri + 1) % list.size
         end
         rlist = rlist.reverse
-        
+
         ri = i
         len.times do
           list[ri] = rlist.shift

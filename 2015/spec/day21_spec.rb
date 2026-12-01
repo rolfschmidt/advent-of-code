@@ -54,7 +54,7 @@ Defense three   80     0       3"
   def self.part1(part2 = false)
     weapons, armor, rings = shop_string.blocks.map(&:numbers).map{ _1.each_slice(3).to_a }
 
-    enemy = file.numbers
+    enemy = file.ints
     queue = []
 
     weapons.each do |iw|

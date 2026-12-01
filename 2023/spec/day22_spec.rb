@@ -34,7 +34,7 @@ class Day22 < Helper
 
   def self.rain
     @rain ||= begin
-      rain = file.split("\n").map{|v| Box.new(*v.numbers) }
+      rain = file.split("\n").map{|v| Box.new(*v.ints) }
       rain = rain.sort_by{|v| v.fz }
 
       fall(rain).first

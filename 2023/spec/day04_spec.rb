@@ -4,7 +4,7 @@ class Day04 < Helper
       card, game = line.split(/:/)
       a1, a2 = game.split(/\|/)
 
-      match = a2.numbers.count{|v| a1.numbers.include?(v) }
+      match = a2.ints.count{|v| a1.ints.include?(v) }
       match.times.each_with_object([]) do |r, result|
         result << li + r + 1
       end

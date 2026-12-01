@@ -1,6 +1,6 @@
 class Day02 < Helper
   def self.part1
-    nums = file.split("\n").map{|r| r.split(' ').map(&:to_i) }
+    nums = file.split("\n").map{|r| r.split(' ').ints }
 
     nums.each_with_object({ count: 0 }) do |row, result|
       result[:count] += row.max - row.min
@@ -8,7 +8,7 @@ class Day02 < Helper
   end
 
   def self.part2
-    nums = file.split("\n").map{|r| r.split(' ').map(&:to_i) }
+    nums = file.split("\n").map{|r| r.split(' ').ints }
 
     nums.each_with_object({ count: 0 }) do |row, result|
       row.combination(2) do |a, b|

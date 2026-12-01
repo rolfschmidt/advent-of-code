@@ -28,7 +28,7 @@ class Day08 < Helper
   end
 
   def self.part1
-    nums = file.split(' ').map(&:to_i)
+    nums = file.split(' ').ints
     tree = parse(nums)
     count_meta(tree)
   end
@@ -48,7 +48,7 @@ class Day08 < Helper
   end
 
   def self.part2
-    nums = file.split(' ').map(&:to_i)
+    nums = file.split(' ').ints
     tree = parse(nums)
     count_index(tree)
   end

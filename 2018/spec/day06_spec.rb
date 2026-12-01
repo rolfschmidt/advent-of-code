@@ -4,7 +4,7 @@ class Day06 < Helper
   end
 
   def self.part1(part2 = false)
-    coords = file.split("\n").map{|v| Vector.new(*v.split(', ').map(&:to_i)) }
+    coords = file.split("\n").map{|v| Vector.new(*v.split(', ').ints) }
 
     map = {}
 

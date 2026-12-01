@@ -1,13 +1,13 @@
 class Day03 < Helper
   def self.part1
     file.lines.sum do |line|
-      line.chars.map(&:to_i).highest_number(2).join.to_i
+      line.chars.ints.highest_number(2).join.to_i
     end
   end
 
   def self.part2
     file.lines.sum do |line|
-      nums = line.chars.map(&:to_i).highest_number(12).join.to_i
+      nums = line.chars.ints.highest_number(12).join.to_i
     end
   end
 end

@@ -37,7 +37,7 @@ class Day02 < Helper
       if part2
         usage_min.values.mul
       elsif possible
-        game.numbers.first
+        game.ints.first
       else
         0
       end

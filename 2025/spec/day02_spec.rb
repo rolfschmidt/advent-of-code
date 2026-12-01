@@ -11,7 +11,7 @@ class Day02 < Helper
     Parallel.map(file.split(',')) do |value|
       value.dash_pair.to_range.map(&:to_s).select do |chain|
         chain.sequences(count: 1).present?
-      end.map(&:to_i).sum
+      end.ints.sum
     end.sum
   end
 end

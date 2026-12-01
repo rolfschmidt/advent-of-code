@@ -17,7 +17,7 @@ class Day15 < Helper
     sensors = []
     beacons = []
     file.split("\n").each do |line|
-      nums                = line.scan(/-?\d+/).map(&:to_i)
+      nums                = line.scan(/-?\d+/).ints
       beacon              = Beacon.new(nums[2], nums[3])
       sensor              = Sensor.new(nums[0], nums[1], beacon)
       sensors << sensor

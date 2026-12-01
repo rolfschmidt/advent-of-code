@@ -2,7 +2,7 @@ class Day04 < Helper
   def self.part1
     count = 0
     file.split("\n").each do |line|
-      p1, p2 = line.split(",").map{|e| e.split("-").map(&:to_i) }.map{|a, b| (a..b) }
+      p1, p2 = line.split(",").map{|e| e.split("-").ints }.map{|a, b| (a..b) }
 
       if p1.include?(p2) || p2.include?(p1)
         count += 1
@@ -15,7 +15,7 @@ class Day04 < Helper
   def self.part2
     count = 0
     file.split("\n").each do |line|
-      p1, p2 = line.split(",").map{|e| e.split("-").map(&:to_i) }.map{|a, b| (a..b) }
+      p1, p2 = line.split(",").map{|e| e.split("-").ints }.map{|a, b| (a..b) }
 
       if p1.overlaps?(p2)
         count += 1

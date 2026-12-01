@@ -1,6 +1,6 @@
 class Day08 < Helper
   def self.part1(part2 = false)
-    matrix = file.split("\n").map{|x| x.split("").map(&:to_i) }
+    matrix = file.split("\n").map{|x| x.split("").ints }
 
     maxx = matrix[0].count - 1
     maxy = matrix.count - 1

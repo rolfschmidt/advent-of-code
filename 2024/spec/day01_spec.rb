@@ -1,6 +1,6 @@
 class Day01 < Helper
   def self.part1(part2 = false)
-    al, bl = file.numbers.each_slice(2).to_a.transpose.map(&:sort)
+    al, bl = file.ints.each_slice(2).to_a.transpose.map(&:sort)
 
     return al.sum do |a|
       a * bl.count(a)

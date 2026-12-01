@@ -48,12 +48,12 @@ class Day07 < Helper
   end
 
   def self.part1
-    code = file.split(/,/).map(&:to_i)
+    code = file.split(/,/).ints
     amp_run(code, amp_sequence_list_get(0, 4)).max
   end
 
   def self.part2
-    code = file.split(/,/).map(&:to_i)
+    code = file.split(/,/).ints
     amp_run(code, amp_sequence_list_get(5, 9)).max
   end
 end

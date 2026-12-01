@@ -1,6 +1,6 @@
 class Day24 < Helper
   def self.part1(group_count = 3)
-    rows = file.lines.map(&:to_i)
+    rows = file.lines.ints
 
     @total       = rows.inject(&:+)
     @total_group = @total / group_count

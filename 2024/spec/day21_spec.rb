@@ -53,7 +53,7 @@ class Day21 < Helper
 
     codes.sum do |code|
       shortest = solve_length(code, part2 ? 25 : 2)
-      shortest * code.join.numbers.first
+      shortest * code.join.ints.first
     end
   end
 

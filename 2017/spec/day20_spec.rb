@@ -2,7 +2,7 @@ class Day20 < Helper
   def self.part1(part2 = false)
     list = []
     file.split("\n").each do |line|
-      list << line.scan(/-?\d+/).map(&:to_i)
+      list << line.scan(/-?\d+/).ints
     end
 
     500.times do |r|
@@ -11,12 +11,12 @@ class Day20 < Helper
         v[3] += v[6]
         v[4] += v[7]
         v[5] += v[8]
-        
+
         v[0] += v[3]
         v[1] += v[4]
         v[2] += v[5]
 
-        if part2 
+        if part2
           seen[v[0..2]] ||= []
           seen[v[0..2]] << vi
         end

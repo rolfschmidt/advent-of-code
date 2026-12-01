@@ -18,7 +18,7 @@ class Day18 < Helper
   def self.cubes
     @cubes ||= begin
       file.split("\n").map do |line|
-        line.split(",").map(&:to_i)
+        line.split(",").ints
       end
     end
   end

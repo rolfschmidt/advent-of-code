@@ -1,6 +1,6 @@
 class Day05 < Helper
   def self.part1(part2 = false)
-    arr = file.split("\n").map(&:to_i)
+    arr = file.split("\n").ints
 
     i = 0
     steps = 0

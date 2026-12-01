@@ -3,7 +3,7 @@ class Day06 < Helper
     map = {}
     file.split("\n").each do |line|
       task  = line.scan(/(?:on|off|toggle)/).first
-      pos   = line.numbers
+      pos   = line.ints
       start = pos[0..1]
       stop  = pos[2..3]
 

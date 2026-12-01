@@ -37,7 +37,7 @@ class Day11 < Helper
     monkeys = file.scan(/(\d+).*?items: (.*?)\n.*?(old (?:\*|\+) (?:\d+|old)).+?(\d+).+?(\d+).+?(\d+)/mi).map do |monkey_split|
       Monkey.new(
         monkey_split[0].to_i,
-        monkey_split[1].split(", ").map(&:to_i),
+        monkey_split[1].split(", ").ints,
         monkey_split[2], monkey_split[3].to_i,
         monkey_split[4].to_i,
         monkey_split[5].to_i,

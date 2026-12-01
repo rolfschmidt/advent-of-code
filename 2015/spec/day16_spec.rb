@@ -16,7 +16,7 @@ class Day16 < Helper
 
   def self.sues
     @sues ||= file.split("\n").map do |line|
-      line.words.select{|v| !v.is_number? }.zip(line.numbers).to_h.symbolize_keys
+      line.words.select{|v| !v.is_number? }.zip(line.ints).to_h.symbolize_keys
     end
   end
 

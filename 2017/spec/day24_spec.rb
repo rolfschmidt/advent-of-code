@@ -1,6 +1,6 @@
 class Day24 < Helper
   def self.part1(part2 = false)
-    list = file.split("\n").map{|r| r.split("/").map(&:to_i) }
+    list = file.split("\n").map{|r| r.split("/").ints }
 
     max = 0
     len = 0

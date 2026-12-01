@@ -1,13 +1,13 @@
 class Day01 < Helper
   def self.part1
-    file.split("\n").map(&:to_i).sum
+    file.split("\n").ints.sum
   end
 
   def self.part2
     seen = Set.new
     result = 0
     loop do
-      file.split("\n").map(&:to_i).each do |num|
+      file.split("\n").ints.each do |num|
         result += num
         return result if seen.include?(result)
 

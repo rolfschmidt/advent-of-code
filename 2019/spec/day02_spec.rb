@@ -1,6 +1,6 @@
 class Day02 < Helper
   def self.part1
-    code = file.split(/,/).map(&:to_i)
+    code = file.split(/,/).ints
     code[1] = 12
     code[2] = 2
 
@@ -8,7 +8,7 @@ class Day02 < Helper
   end
 
   def self.part2
-    code_template = file.split(/,/).map(&:to_i)
+    code_template = file.split(/,/).ints
     code_template.keys.combination(2) do |num1, num2|
       code = code_template.clone
       code[1] = num1

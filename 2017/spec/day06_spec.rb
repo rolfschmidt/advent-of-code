@@ -23,12 +23,12 @@ class Day06 < Helper
   end
 
   def self.part1
-    nums = file.split(/\s+/).map(&:to_i)
+    nums = file.split(/\s+/).ints
     memory_count(nums).first
   end
-  
+
   def self.part2
-    nums = file.split(/\s+/).map(&:to_i)
+    nums = file.split(/\s+/).ints
     memory_count(memory_count(nums).second).first
   end
 end

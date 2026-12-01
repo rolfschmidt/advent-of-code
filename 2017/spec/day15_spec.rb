@@ -1,7 +1,7 @@
 class Day15 < Helper
   def self.part1
-    a, b = file.scan(/\d+/).map(&:to_i)
-    
+    a, b = file.scan(/\d+/).ints
+
     count = 0
     40_000_000.times do
       a *= 16807
@@ -17,8 +17,8 @@ class Day15 < Helper
   end
 
   def self.part2
-    a, b = file.scan(/\d+/).map(&:to_i)
-    
+    a, b = file.scan(/\d+/).ints
+
     count = 0
     5_000_000.times do
       loop do

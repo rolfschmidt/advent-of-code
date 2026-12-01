@@ -2,7 +2,7 @@ class Day06 < Helper
   def self.part1
     file.lines.map { _1.scan(/\+|\*|-?\d+/) }.transpose.sum do |line|
       op = line.pop
-      line.map(&:to_i).reduce(op)
+      line.ints.reduce(op)
     end
   end
 
@@ -15,7 +15,7 @@ class Day06 < Helper
 
     grid.transpose.map(&:join).map(&:strip).to_lines.blocks.sum do |block|
       op = block.include?('*') ? '*' : '+'
-      block.numbers.reduce(op)
+      block.ints.reduce(op)
     end
   end
 end

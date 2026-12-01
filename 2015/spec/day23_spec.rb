@@ -10,7 +10,7 @@ class Day23 < Helper
     while progi < prog.size do
       line  = prog[progi]
       words = line.words
-      nums  = line.numbers
+      nums  = line.ints
 
       cmd = words[0]
       target = words[1]

@@ -1,16 +1,16 @@
 class Day05 < Helper
   def self.part1
-    Machine.new(file.split(/,/).map(&:to_i)).compute
+    Machine.new(file.split(/,/).ints).compute
   end
 
   def self.part2
-    Machine.new(file.split(/,/).map(&:to_i), input: 5).compute
+    Machine.new(file.split(/,/).ints, input: 5).compute
   end
 end
 
 RSpec.describe "Day05" do
   def run(code, input: nil)
-    value = Machine.new(code.split(/,/).map(&:to_i), input: input).compute
+    value = Machine.new(code.split(/,/).ints, input: input).compute
     value = value.join(',') if value.is_a?(Array)
     value
   end

@@ -10,9 +10,9 @@ class Day09 < Helper
       on = !on
     end
 
-    counts = check.numbers.tally
+    counts = check.ints.tally
     if part2
-      check.numbers.reverse.uniq.each do |num|
+      check.ints.reverse.uniq.each do |num|
         search  = 'B.B' * counts[num]
         replace = "B#{num}B" * counts[num]
 
@@ -36,7 +36,7 @@ class Day09 < Helper
       return result
     end
 
-    check.numbers.reverse.uniq.each do |num|
+    check.ints.reverse.uniq.each do |num|
       counts[num].times do
         search  = 'B.B'
         replace = "B#{num}B"
@@ -54,7 +54,7 @@ class Day09 < Helper
     end
 
     result = 0
-    check.numbers.each_with_index do |value, vi|
+    check.ints.each_with_index do |value, vi|
       result += value.to_i * vi
     end
 

@@ -9,7 +9,7 @@ end
 
 class Day24 < Helper
   def self.stones
-    @stones ||= file.split("\n").map{|line| Stone.new(*line.numbers) }
+    @stones ||= file.split("\n").map{|line| Stone.new(*line.ints) }
   end
 
   def self.will_crosspath?(object1, object2, low, high)

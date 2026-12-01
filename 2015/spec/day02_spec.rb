@@ -1,7 +1,7 @@
 class Day02 < Helper
   def self.part1
     file.split("\n").sum do |line|
-      nums = line.numbers
+      nums = line.ints
       data = [nums[0] * nums[1], nums[1] * nums[2], nums[2] * nums[0] ]
 
       data.map{|v| v * 2}.sum + data.min
@@ -10,7 +10,7 @@ class Day02 < Helper
 
   def self.part2
     file.split("\n").sum do |line|
-      nums = line.numbers
+      nums = line.ints
       (2 * [ nums[0] + nums[1], nums[1] + nums[2], nums[2] + nums[0] ].min) + nums.mul
     end
   end

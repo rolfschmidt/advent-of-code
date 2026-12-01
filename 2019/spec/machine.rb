@@ -2,7 +2,7 @@ class Machine
   attr_accessor :parts, :run_index, :output, :relative_base, :all, :input, :input_index, :wait_on_input
 
   def initialize(parts, run_index: 0, relative_base: 0, all: false, input: 1, input_index: 0, wait_on_input: false)
-    @parts         = parts.is_a?(String) ? parts.split(/,/).map(&:to_i) : parts
+    @parts         = parts.is_a?(String) ? parts.split(/,/).ints : parts
     @output        = []
     @relative_base = relative_base
     @run_index     = run_index
@@ -30,7 +30,7 @@ class Machine
   end
 
   def mode(value_index)
-    data = parts[run_index].to_s.rjust(4, '0').chars.map(&:to_i)[...-2]
+    data = parts[run_index].to_s.rjust(4, '0').chars.ints[...-2]
 
     return data[value_index * -1] || 0
   end

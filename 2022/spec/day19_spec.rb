@@ -200,7 +200,7 @@ class Day19 < Helper
     @cache = {}
     @best  = 0
     file.split("\n").each do |line|
-      split = line.scan(/\d+/).map(&:to_i)
+      split = line.scan(/\d+/).ints
       bps << Blueprint.new(*split, (part2 ? 32 : 24))
     end
     bps

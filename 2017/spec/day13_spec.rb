@@ -2,7 +2,7 @@ class Day13 < Helper
   def self.part1(part2 = false)
     map = []
     file.split("\n").each do |line|
-      row = line.split(": ").map(&:to_i)
+      row = line.split(": ").ints
 
       map << {
         pos: row.first,
@@ -10,7 +10,7 @@ class Day13 < Helper
       }
     end
 
-    if part2 
+    if part2
       10000000.times do |start|
         next if map.any? do |value|
           (value[:pos] + (0 - start).abs) % (value[:depth] * 2) == 0

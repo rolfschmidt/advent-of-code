@@ -1,6 +1,6 @@
 class Day09 < Helper
   def self.part1(part2 = false)
-    player_count, rounds = file.scan(/\d+/).map(&:to_i)
+    player_count, rounds = file.scan(/\d+/).ints
 
     if part2
       rounds *= 100

@@ -1,6 +1,6 @@
 class Day01 < Helper
   def self.calc(part2 = false)
-    nums = file.split('').map(&:to_i)
+    nums = file.split('').ints
 
     step = 1
     if part2

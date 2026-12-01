@@ -8,7 +8,7 @@ class Day01 < Helper
   end
 
   def self.part1
-    file.numbers.sum do |mass|
+    file.ints.sum do |mass|
       fuel(mass, part2?)
     end
   end

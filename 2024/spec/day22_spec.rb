@@ -22,7 +22,7 @@ class Day22 < Helper
     value
   end
 
-  def self.part1(nums = file.numbers, rounds = 2000)
+  def self.part1(nums = file.ints, rounds = 2000)
     cache(nums, rounds) do
       nums.map { secret(_1, rounds: rounds) }.sum
     end

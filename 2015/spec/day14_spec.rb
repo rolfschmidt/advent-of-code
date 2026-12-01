@@ -2,7 +2,7 @@ class Day14 < Helper
   def self.list
     @list ||= begin
       file.split("\n").map do |line|
-        line.numbers
+        line.ints
       end
     end
   end

@@ -10,7 +10,7 @@ class Day25 < Helper
   end
 
   def self.part1
-    search(*file.numbers.reverse)
+    search(*file.ints.reverse)
   end
 end
 

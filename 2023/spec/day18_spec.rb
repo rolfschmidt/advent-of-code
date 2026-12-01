@@ -15,7 +15,7 @@ class Day18 < Helper
       if part2
         result << [dir, line.words[2][0..4].hex]
       else
-        result << [dir, line.numbers[0]]
+        result << [dir, line.ints[0]]
       end
     end
 

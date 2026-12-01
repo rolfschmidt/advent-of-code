@@ -3,7 +3,7 @@ class Day03 < Helper
     @map ||= begin
       map = {}
       file.split("\n").each do |line|
-        nums = line.scan(/\d+/).map(&:to_i)
+        nums = line.scan(/\d+/).ints
 
         nums[3].times do |sx|
           nums[4].times do |sy|

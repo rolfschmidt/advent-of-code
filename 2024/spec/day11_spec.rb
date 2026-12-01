@@ -1,13 +1,13 @@
 class Day11 < Helper
   def self.part1(part2 = false)
-    check = file.numbers.to_h(1)
+    check = file.ints.to_h(1)
 
     (part2 ? 75 : 25).times do |i|
       check.clone.each do |num, count|
         new_values = if num == 0
                       [1]
                     elsif num.to_s.length % 2 == 0
-                      num.to_s.halve.map(&:to_i)
+                      num.to_s.halve.ints
                     else
                       [num * 2024]
                     end

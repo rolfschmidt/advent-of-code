@@ -85,7 +85,7 @@ class Day22 < Helper
   def self.part1(part2 = false)
     players = [
       Player.new(name: 'me', life: 50, mana: 500),
-      Player.new('boss', *file.numbers),
+      Player.new('boss', *file.ints),
     ]
 
     mana_per_damage = items.map do |item|

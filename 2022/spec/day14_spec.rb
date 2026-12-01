@@ -31,7 +31,7 @@ class Day14 < Helper
     file.split("\n").each do |line|
       from = nil
       line.split(" -> ").each do |part|
-        rock = Rock.new(*part.split(",").map(&:to_i))
+        rock = Rock.new(*part.split(",").ints)
 
         from ||= rock
         ([from.y, rock.y].min..[from.y, rock.y].max).each do |y|

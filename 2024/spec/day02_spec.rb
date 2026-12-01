@@ -6,7 +6,7 @@ class Day02 < Helper
 
   def self.part1(part2 = false)
     file.lines.sum do |row|
-      data = row.split.map(&:to_i)
+      data = row.split.ints
 
       next 1 if check(data)
       next data.combination(data.size - 1).any? { check(_1) }.to_i if part2

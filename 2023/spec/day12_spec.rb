@@ -11,7 +11,7 @@ class Day12 < Helper
     if ['.', '?'].include?(value[0])
       result += search(value[1..], numbers)
     end
-    if ['#', '?'].include?(value[0]) && numbers[0] <= value.size && value[0..numbers[0] - 1].exclude?('.') && value[numbers[0]] != '#'
+    if ['#', '?'].include?(value[0]) && numbers[0] <= value.size && value[0..ints[0] - 1].exclude?('.') && value[numbers[0]] != '#'
       result += search(value[numbers[0] + 1..], numbers[1..])
     end
 
@@ -20,7 +20,7 @@ class Day12 < Helper
 
   def self.part1(part2 = false)
     arrangements = file.split("\n").map{|line| line.split(" ") }.map do |arrangement, numbers|
-      [arrangement, numbers.numbers]
+      [arrangement, numbers.ints]
     end
 
     arrangements.map do |arrangement, numbers|

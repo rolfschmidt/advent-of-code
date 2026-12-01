@@ -1,10 +1,10 @@
 class Day01 < Helper
   def self.part1
-    file.lines.tally.sort_values { -_1 }.keys[0, 3].map(&:to_i).mul
+    file.lines.tally.sort_values { -_1 }.keys[0, 3].ints.mul
   end
 
   def self.part2
-    file.lines.tally.sort_values.keys[0, 3].map(&:to_i).mul
+    file.lines.tally.sort_values.keys[0, 3].ints.mul
   end
 end
 

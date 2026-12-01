@@ -6,7 +6,7 @@ class Day10 < Helper
         spaces = line.split(' ')
         light, buttons = spaces[0], spaces[1..]
         light = light[1..-2].chars.map { _1 == '.' ? false : true }
-        machines << [light, buttons[..-2].map(&:numbers), buttons[-1].numbers]
+        machines << [light, buttons[..-2].map(&:numbers), buttons[-1].ints]
       end
       machines
     end

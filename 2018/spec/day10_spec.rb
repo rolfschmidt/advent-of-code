@@ -16,7 +16,7 @@ class Day10 < Helper
     @coords ||= begin
       coords = []
       file.split("\n").each do |line|
-        nums = line.scan(/-?\d+/).map(&:to_i)
+        nums = line.scan(/-?\d+/).ints
 
         coords << [Vector.new(*nums[0..1]), Vector.new(*nums[2..3])]
       end

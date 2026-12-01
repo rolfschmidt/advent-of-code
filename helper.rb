@@ -90,11 +90,11 @@ end
 
 class String
   def to_vec
-    Vector.new(*self.split('_').map(&:to_i))
+    Vector.new(*self.split('_').ints)
   end
 
   def to_vec3
-    Vector.new(*self.split('_').map(&:to_i))
+    Vector.new(*self.split('_').ints)
   end
 
 =begin
@@ -183,7 +183,7 @@ Returns:
 
   def dash_pair
     result = self.split('-')
-    result = result.map(&:to_i) if result.all?(&:is_number?)
+    result = result.ints if result.all?(&:is_number?)
     result
   end
 
@@ -311,7 +311,7 @@ Returns:
 
 =begin
 
-  "a 5 b -5 c 10".numbers
+  "a 5 b -5 c 10".ints
 
 Returns:
 
@@ -319,13 +319,13 @@ Returns:
 
 =end
 
-  def numbers
-    scan(/-?\d+/).map(&:to_i)
+  def ints
+    scan(/-?\d+/).ints
   end
 
 =begin
 
-  "aoc is cool".numbers
+  "aoc is cool".ints
 
 Returns:
 
@@ -354,6 +354,20 @@ Returns:
 end
 
 class Array
+
+=begin
+
+  ['3', '5'].ints
+
+Returns:
+
+  [3, 5]
+
+=end
+
+  def ints
+    self.map(&:to_i)
+  end
 
 =begin
 
@@ -1944,7 +1958,7 @@ class Helper
   def self.get_day(url_ext: '')
     raise 'No session token set: export AOC_SESSION="..."' if ENV['AOC_SESSION'].blank?
 
-    uri_data          = Object.const_source_location(self.to_s).first.numbers
+    uri_data          = Object.const_source_location(self.to_s).first.ints
     uri               = URI("https://adventofcode.com/#{uri_data[0].to_i}/day/#{uri_data[1].to_i}#{url_ext}")
     http              = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl      = (uri.scheme == "https")

@@ -19,8 +19,8 @@ class Day09 < Helper
       from, _, to  = line.words
       @map[from] ||= []
       @map[to]   ||= []
-      @map[from]  << [to, line.numbers[0]]
-      @map[to]    << [from, line.numbers[0]]
+      @map[from]  << [to, line.ints[0]]
+      @map[to]    << [from, line.ints[0]]
     end
 
     @map.keys.map{|v| travel(v, seen: [v]) }.flatten.send(part2 ? :max : :min)

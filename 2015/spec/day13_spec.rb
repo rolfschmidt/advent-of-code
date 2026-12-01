@@ -3,7 +3,7 @@ class Day13 < Helper
     counts = {}
     file.split("\n").each do |line|
       pa = line.words[0]
-      change = line.numbers[0] * (line.words[2] == 'gain' ? 1 : -1)
+      change = line.ints[0] * (line.words[2] == 'gain' ? 1 : -1)
       pb = line.words[-1]
 
       counts[pa] ||= {}

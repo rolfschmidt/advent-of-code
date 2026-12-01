@@ -1,6 +1,6 @@
 class Day17 < Helper
   def self.part1(part2 = false)
-    containers = file.split("\n").map(&:to_i).sort.reverse
+    containers = file.split("\n").ints.sort.reverse
 
     total = Set.new
     seen  = {}

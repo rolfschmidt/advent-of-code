@@ -12,7 +12,7 @@ class Day05 < Helper
     end
 
     file.split("\n\n")[1].split("\n").each do |line|
-      count, from, to = line.scan(/\d+/).map(&:to_i)
+      count, from, to = line.scan(/\d+/).ints
 
       if !part2
         stack[to] += stack[from].pop(count).reverse

@@ -8,7 +8,7 @@ class Day14 < Helper
     e1 = 0
     e2 = 1
     rounds = file.to_i
-    search = file.to_s.chars.map(&:to_i)
+    search = file.to_s.chars.ints
     counter = 0
     loop do
       counter += 1
@@ -18,7 +18,7 @@ class Day14 < Helper
 
       n1 = recipes[e1]
       n2 = recipes[e2]
-      newr = (n1 + n2).to_s.chars.map(&:to_i)
+      newr = (n1 + n2).to_s.chars.ints
 
       newr.each do |value|
         recipes[recipes_count] = value
