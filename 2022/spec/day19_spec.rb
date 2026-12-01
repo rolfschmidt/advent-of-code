@@ -221,7 +221,7 @@ class Day19 < Helper
       dfs(bp)
     end
 
-    result.inject(:*)
+    result.mul
   end
 end
 

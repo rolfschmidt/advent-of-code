@@ -71,7 +71,7 @@ class Day24 < Helper
       s1 = ddup(a)
       s2 = ddup(b)
 
-      # Multiply velocity to reduce floating point issues.
+      # mul velocity to reduce floating point issues.
       s1.vel *= 1_000_000_000_000
       s2.vel *= 1_000_000_000_000
 

@@ -45,7 +45,7 @@ class Day08 < Helper
     result
   end
 
-  def self.layer_multiply(layer)
+  def self.layer_mul(layer)
     number1_count = 0
     number2_count = 0
 
@@ -94,7 +94,7 @@ class Day08 < Helper
   def self.part1
     result = image_layer_get(file, 25, 6)
     layer = lowest_zero_layer_get(result)
-    layer_multiply(layer)
+    layer_mul(layer)
   end
 
   def self.part2

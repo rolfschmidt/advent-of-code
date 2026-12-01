@@ -11,7 +11,7 @@ class Day02 < Helper
   def self.part2
     file.split("\n").sum do |line|
       nums = line.numbers
-      (2 * [ nums[0] + nums[1], nums[1] + nums[2], nums[2] + nums[0] ].min) + nums.inject(:*)
+      (2 * [ nums[0] + nums[1], nums[1] + nums[2], nums[2] + nums[0] ].min) + nums.mul
     end
   end
 end

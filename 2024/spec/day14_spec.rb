@@ -50,7 +50,7 @@ class Day14 < Helper
       end
     end
 
-    counts.values.inject(:*)
+    counts.values.mul
   end
 
   def self.part2

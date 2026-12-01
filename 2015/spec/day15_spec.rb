@@ -23,7 +23,7 @@ class Day15 < Helper
             te = totals[0][a][4] + totals[1][b][4] + totals[2][c][4] + totals[3][d][4]
             next if part2 && te != 500
 
-            best = [best, [ta, tb, tc, td].select(&:positive?).inject(:*)].max
+            best = [best, [ta, tb, tc, td].select(&:positive?).mul].max
           end
         end
       end

@@ -16,7 +16,7 @@ class Day06 < Helper
 
     nums.inject(&:zip).map do |time, distance|
       (1..time).count { |boost| move(time, distance, boost) > distance }
-    end.inject(:*)
+    end.mul
   end
 
   def self.part2

@@ -7,7 +7,7 @@ class Day03 < Helper
       elsif match[0].include?('don\'t')
         on = false
       elsif match[0].include?('mul') && (!part2 || (part2 && on))
-        next match[1..].map(&:to_i).inject(:*)
+        next match[1..].map(&:to_i).mul
       end
       0
     end

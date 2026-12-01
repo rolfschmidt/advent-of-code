@@ -18,7 +18,7 @@ class Day24 < Helper
             next if group3.inject(&:+) % @total_group != 0
 
             result = [group1, group2, group3]
-            return result.map { _1.inject(&:*) }.min
+            return result.map { _1.mul }.min
           end
         end
       end

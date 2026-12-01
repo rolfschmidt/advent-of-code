@@ -74,7 +74,7 @@ class Day19 < Helper
 
     fk = [(1..4000)]
     sub_in(fk, fk, fk, fk).sum do |r|
-      r.map{|v| v.rangify.map(&:count).sum }.inject(:*)
+      r.map{|v| v.rangify.map(&:count).sum }.mul
     end
   end
 end

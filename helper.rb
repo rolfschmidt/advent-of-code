@@ -357,6 +357,20 @@ class Array
 
 =begin
 
+  [3, 5].mul
+
+Returns:
+
+  15
+
+=end
+
+  def mul
+    self.inject(&:*)
+  end
+
+=begin
+
 This function checks if all the elements are the same.
 
   [1, 1, 1, 1].same?
