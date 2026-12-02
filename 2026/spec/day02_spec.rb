@@ -22,14 +22,8 @@ class Day02 < Helper
   end
 
   def self.part2(input: file)
-    pos   = 0
-    input = input.chars.sort_by {|nc| -dist(pos, nc) }
-    while input.size > 0
-      nc = input.shift
-      pos += dist(pos, nc)
-    end
-
-    pos
+    input = input.chars.sort_by {|nc| -dist(0, nc) }
+    part1(input: input.join)
   end
 end
 
