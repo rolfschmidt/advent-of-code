@@ -15,7 +15,7 @@ class Day02 < Helper
 
   def self.part1(input: file)
     pos = 0
-    input.chars.each_with_index do |nc, ni|
+    input.chars.each do |nc|
       pos += dist(pos, nc)
     end
     pos
