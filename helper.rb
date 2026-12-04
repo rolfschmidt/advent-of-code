@@ -1849,6 +1849,43 @@ Returns:
   def reject_value(search = nil)
     self.reject { |key, value| !search.nil? ? Array.wrap(value).include?(search) : yield(value) }
   end
+
+=begin
+
+Returns a list of all squares (with rotate support)
+
+  [
+    [
+      #<struct Vector x=0, y=3>,
+      #<struct Vector x=1, y=0>,
+      #<struct Vector x=3, y=4>,
+      #<struct Vector x=4, y=1>
+    ]
+  ]
+
+=end
+
+  def squares(rotate: false)
+    vecs = self.keys
+    found = []
+
+    vecs.combination(2).each do |a, b|
+      diff = b - a
+      next if diff.x.zero? && diff.y.zero?
+      next if !rotate && !(diff.x.zero? || diff.y.zero?)
+
+      [[-diff.y, diff.x].to_vec, [diff.y, -diff.x].to_vec].each do |perp|
+        c = b + perp
+        d = a + perp
+
+        if self.key?(c) && self.key?(d)
+          found << [a, b, c, d].sort_by { |v| [v.x, v.y] }
+        end
+      end
+    end
+
+    found.uniq
+  end
 end
 
 # moved to own class because cache delete hook was
