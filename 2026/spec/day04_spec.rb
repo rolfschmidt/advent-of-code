@@ -1,28 +1,4 @@
 class Day04 < Helper
-  def self.sequence_length(string)
-    (1..string.size).find do |len|
-      sequence_raw = string[0, len]
-
-      first  = slices.shift
-      slices = string.chars.each_slice(len)
-      next if slices.any? do |slice|
-        slice.each_with_index.any? do |sc, si|
-          next if first[si] == sc
-          next if sc == '?'
-
-          if sc != '?' && first[si] == '?'
-            first[si] = sc
-            next
-          end
-
-          true
-        end
-      end
-
-      sequence_raw.size
-    end
-  end
-
   def self.part1(target: file)
     file.lines.sum(&:shortest_sequence_length)
   end

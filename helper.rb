@@ -281,31 +281,27 @@ Returns:
 =end
 
   def shortest_sequence_length
-    (1..self.size).to_a.each do |len|
+    (1..self.size).find do |len|
       sequence_raw = self[0, len]
 
       slices = self.chars.each_slice(len).to_a
       first  = slices.shift
-
-      match = slices.all? do |slice|
-        slice.each_with_index.all? do |sc, si|
-          next true if first[si] == sc
-          next true if sc == '?'
+      next if slices.any? do |slice|
+        slice.each_with_index.any? do |sc, si|
+          next if first[si] == sc
+          next if sc == '?'
 
           if sc != '?' && first[si] == '?'
             first[si] = sc
-            next true
+            next
           end
 
-          next false
+          true
         end
       end
 
-      next if !match
-
-      return sequence_raw.size
+      sequence_raw.size
     end
-    self.size
   end
 
 =begin
