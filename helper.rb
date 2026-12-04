@@ -272,7 +272,7 @@ Returns:
 This function returns the shortest sequence of a string (with wildcard support '?')
 In this case the sequence can be incomplete.
 
-  'o??v???y'.shortest_sequence
+  'o??v???y'.shortest_sequence_length
 
 Returns:
 
@@ -280,7 +280,7 @@ Returns:
 
 =end
 
-  def shortest_sequence
+  def shortest_sequence_length
     (1..self.size).to_a.each do |len|
       sequence_raw = self[0, len]
 
