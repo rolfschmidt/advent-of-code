@@ -3,8 +3,8 @@ class Day04 < Helper
     (1..string.size).to_a.each do |len|
       sequence_raw = string[0, len]
 
-      slices = string.chars.each_slice(len).to_a
       first  = slices.shift
+      slices = string.chars.each_slice(len)
 
       match = slices.all? do |slice|
         slice.each_with_index.all? do |sc, si|
