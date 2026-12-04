@@ -7,15 +7,15 @@ class Day04 < Helper
       slices = string.chars.each_slice(len)
       next if slices.any? do |slice|
         slice.each_with_index.any? do |sc, si|
-          next false if first[si] == sc
-          next false if sc == '?'
+          next if first[si] == sc
+          next if sc == '?'
 
           if sc != '?' && first[si] == '?'
             first[si] = sc
-            next false
+            next
           end
 
-          next true
+          true
         end
       end
 
