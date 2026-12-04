@@ -1,28 +1,25 @@
 class Day04 < Helper
   def self.sequence_length(string)
-    (1..string.size).each do |len|
+    (1..string.size).find do |len|
       sequence_raw = string[0, len]
 
       first  = slices.shift
       slices = string.chars.each_slice(len)
-
-      match = slices.all? do |slice|
-        slice.each_with_index.all? do |sc, si|
-          next true if first[si] == sc
-          next true if sc == '?'
+      next if slices.any? do |slice|
+        slice.each_with_index.any? do |sc, si|
+          next false if first[si] == sc
+          next false if sc == '?'
 
           if sc != '?' && first[si] == '?'
             first[si] = sc
-            next true
+            next false
           end
 
-          next false
+          next true
         end
       end
 
-      next if !match
-
-      return sequence_raw.size
+      sequence_raw.size
     end
   end
 
