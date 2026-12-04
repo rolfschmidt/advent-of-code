@@ -29,13 +29,11 @@ class Day04 < Helper
   end
 
   def self.part1(target: file)
-    file.lines.sum do |line|
-      sequence_length(line)
-    end
+    file.lines.sum(&:shortest_sequence)
   end
 
   def self.part2
-    sequence_length(file.delete("\n"))
+    file.delete("\n").shortest_sequence
   end
 end
 

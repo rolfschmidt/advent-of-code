@@ -269,6 +269,47 @@ Returns:
 
 =begin
 
+This function returns the shortest sequence of a string (with wildcard support '?')
+In this case the sequence can be incomplete.
+
+  'o??v???y'.shortest_sequence
+
+Returns:
+
+    5 # ovyvo
+
+=end
+
+  def shortest_sequence
+    (1..self.size).to_a.each do |len|
+      sequence_raw = self[0, len]
+
+      slices = self.chars.each_slice(len).to_a
+      first  = slices.shift
+
+      match = slices.all? do |slice|
+        slice.each_with_index.all? do |sc, si|
+          next true if first[si] == sc
+          next true if sc == '?'
+
+          if sc != '?' && first[si] == '?'
+            first[si] = sc
+            next true
+          end
+
+          next false
+        end
+      end
+
+      next if !match
+
+      return sequence_raw.size
+    end
+    self.size
+  end
+
+=begin
+
   "ABCD".is_upper?
 
 Returns:
