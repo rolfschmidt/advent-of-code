@@ -1,6 +1,6 @@
 class Day04 < Helper
   def self.sequence_length(string)
-    (1..string.size).to_a.each do |len|
+    (1..string.size).each do |len|
       sequence_raw = string[0, len]
 
       first  = slices.shift
@@ -24,8 +24,6 @@ class Day04 < Helper
 
       return sequence_raw.size
     end
-
-    raise 'fail'
   end
 
   def self.part1(target: file)
