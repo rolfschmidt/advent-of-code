@@ -1,10 +1,10 @@
 class Day04 < Helper
   def self.part1(target: file)
-    file.lines.sum(&:shortest_sequence_length)
+    file.lines.sum(&:shortest_sequence_size)
   end
 
   def self.part2
-    file.delete("\n").shortest_sequence_length
+    file.delete("\n").shortest_sequence_size
   end
 end
 
