@@ -343,7 +343,7 @@ Returns:
 =end
 
   def is_number?
-    self.match?(/-?\d+/)
+    self.match?(/\A-?\d+\z/)
   end
 
 =begin
