@@ -2559,6 +2559,51 @@ Returns:
 
 =begin
 
+Returns all distances for the graph to each node.
+
+  graph = {
+    'aaa' => ['bbb'],
+    'bbb' => ['ccc'],
+  }
+
+  result = Graph.new(graph).all_distances
+
+Returns:
+
+  {
+    'aaa' => { 'bbb' => 1 },
+    'bbb' => { 'ccc' => 1 },
+  }
+
+=end
+
+  def all_distances
+    distances = {}
+
+    graph.each_key do |start|
+      dist = { start => 0 }
+      queue = [start]
+
+      while queue.size > 0 do
+        node = queue.shift
+        next_dist = dist[node] + 1
+
+        (graph[node] || []).each do |neighbor|
+          next if dist[neighbor]
+
+          dist[neighbor] = next_dist
+          queue << neighbor
+        end
+      end
+
+      distances[start] = dist
+    end
+
+    distances
+  end
+
+=begin
+
 https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm
 Dijkstra's algorithm is an algorithm for finding
 the shortest paths between nodes in a weighted graph, which
