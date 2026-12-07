@@ -376,7 +376,7 @@ Returns:
 
 =begin
 
-  "aoc is cool".tokens
+  "aoc is cool".words
 
 Returns:
 
