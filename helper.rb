@@ -2166,6 +2166,10 @@ Vector = Struct.new(:x, :y) do
     self.class.new(self.x / v.x, self.y / v.y)
   end
 
+  def middle(v)
+    [(self.x + v.x) / 2.0, (self.y + v.y) / 2.0].to_vec
+  end
+
   def poligon_distance(pos)
     Math.sqrt((pos.x - self.x).abs2 + (pos.y - self.y).abs2)
   end
