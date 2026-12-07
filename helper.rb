@@ -362,7 +362,21 @@ Returns:
 
 =begin
 
-  "aoc is cool".ints
+  "aoc 4abc cool".tokens
+
+Returns:
+
+  ['aoc', '4abc', 'cool']
+
+=end
+
+  def tokens
+    scan(/\b\w+\b/)
+  end
+
+=begin
+
+  "aoc is cool".tokens
 
 Returns:
 
@@ -371,7 +385,7 @@ Returns:
 =end
 
   def words
-    scan(/\w+/)
+    scan(/\b[a-zA-Z]+\b/)
   end
 
 =begin

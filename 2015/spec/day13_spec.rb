@@ -2,9 +2,9 @@ class Day13 < Helper
   def self.part1(part2 = false)
     counts = {}
     file.split("\n").each do |line|
-      pa = line.words[0]
-      change = line.ints[0] * (line.words[2] == 'gain' ? 1 : -1)
-      pb = line.words[-1]
+      pa = line.tokens[0]
+      change = line.ints[0] * (line.tokens[2] == 'gain' ? 1 : -1)
+      pb = line.tokens[-1]
 
       counts[pa] ||= {}
       counts[pa][pb] = change

@@ -16,7 +16,7 @@ class Day09 < Helper
   def self.part1(part2 = false)
     @map = {}
     file.split("\n").each do |line|
-      from, _, to  = line.words
+      from, _, to  = line.tokens
       @map[from] ||= []
       @map[to]   ||= []
       @map[from]  << [to, line.ints[0]]

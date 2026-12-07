@@ -9,7 +9,7 @@ class Day23 < Helper
     progi = 0
     while progi < prog.size do
       line  = prog[progi]
-      words = line.words
+      words = line.tokens
       nums  = line.ints
 
       cmd = words[0]

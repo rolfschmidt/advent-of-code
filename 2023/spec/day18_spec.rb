@@ -1,7 +1,7 @@
 class Day18 < Helper
   def self.part1(part2 = false)
     directions = file.split("\n").each_with_object([]) do |line, result|
-      dir_name = part2 ? line.words[2][5].to_i : line.words[0]
+      dir_name = part2 ? line.tokens[2][5].to_i : line.tokens[0]
       dir  = if dir_name == 'R' || dir_name == 0
             right
           elsif dir_name == 'L' || dir_name == 2
@@ -13,7 +13,7 @@ class Day18 < Helper
           end
 
       if part2
-        result << [dir, line.words[2][0..4].hex]
+        result << [dir, line.tokens[2][0..4].hex]
       else
         result << [dir, line.ints[0]]
       end

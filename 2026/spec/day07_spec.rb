@@ -10,7 +10,7 @@ class Day07 < Helper
         result[line.words[0]] = line.ints.to_vec
         next
       elsif line.include?('from')
-        words = line.scan(/[A-z]+/)
+        words = line.words
         add = line.ints.to_vec
         to = words[0]
         from = words[-1]
@@ -20,7 +20,7 @@ class Day07 < Helper
           next
         end
       elsif line.include?('between')
-        words = line.scan(/[A-z]+/)
+        words = line.words
 
         to = words[0]
         b1 = words[-1]
@@ -53,7 +53,7 @@ class Day07 < Helper
         solver.assert(vx == line.ints[0])
         solver.assert(vy == line.ints[1])
       elsif line.include?('from')
-        words = line.scan(/[A-z]+/)
+        words = line.words
         add = line.ints.to_vec
         to = words[0]
         from = words[-1]
@@ -66,7 +66,7 @@ class Day07 < Helper
         solver.assert(tox == fromx + line.ints[0])
         solver.assert(toy == fromy + line.ints[1])
       elsif line.include?('between')
-        words = line.scan(/[A-z]+/)
+        words = line.words
 
         to = words[0]
         b1 = words[-1]

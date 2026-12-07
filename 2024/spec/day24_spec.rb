@@ -97,8 +97,8 @@ class Day24 < Helper
 
   def self.part1(part2 = false)
     register, commands = file.blocks.map(&:lines)
-    @register = register.map(&:words).to_h { [_1, _2.to_i] }
-    @commands = commands.map(&:words)
+    @register = register.map(&:tokens).to_h { [_1, _2.to_i] }
+    @commands = commands.map(&:tokens)
 
     register_first = run_commands
     return show_bin(register_first, 'z').to_i(2) if !part2
