@@ -2877,3 +2877,80 @@ DIRS_ALL = DIRS_PLUS + DIRS_DIAG
 
 INT_MIN = -(2 ** (0.size * 8 -2))
 INT_MAX = (2 ** (0.size * 8 -2) -1)
+
+=begin
+
+Z3 cheat sheet (gem 'z3', needs: sudo apt install libz3-dev)
+
+Variables | same name == same variable, so Z3.Int("#{name}_x") can be rebuilt anywhere
+
+  a = Z3.Int('a')        # whole numbers only
+  x = Z3.Real('x')       # exact fractions, no floats
+  f = Z3.Bool('f')
+  v = 3.times.map { Z3.Int("v#{_1}") }
+
+Int or Real?
+
+  Int  | counts, amounts, anything that must be whole
+  Real | equations with division or halves (averages, midpoints, intersections)
+
+  x * 2 == 7  | Int: unsatisfiable            | Real: 7/2
+  y == p / 2  | Int: rounds down (7 -> 3)     | Real: 7/2
+  a / 2.0     | turns the Int expression into a Real one
+
+Solve
+
+  solver = Z3::Solver.new
+  solver.assert(a >= 0)
+  solver.assert(2 * a + 3 * b == 12)
+  solver.assert(a - b == 1)
+
+  return if !solver.satisfiable?   # always check before using the model
+
+  solver.model[a].to_i             # Int  => 3
+  solver.model[x].to_s             # Real => "7/2" (has no to_i / to_f)
+  solver.model[x].to_s.to_r.to_f   # Real => 3.5
+  solver.model[f].to_b             # Bool => true
+  solver.model.model_eval(a * a + 1).to_i
+
+Conditions
+
+  (a > 2) & (a < 9)                # and | brackets are required
+  (a == 1) | (a == 5)              # or
+  ~f                               # not
+  Z3.And(c1, c2), Z3.Or(c1, c2), Z3.Implies(c1, c2)
+  Z3.Distinct(*v)                  # all different
+  Z3.Exactly(bools, 2)             # also Z3.AtLeast / Z3.AtMost
+  (a >= 0).ite(a, -a)              # if / then / else
+  v.sum == 6
+  a % 7 == 3
+  a.abs
+
+Minimize / maximize
+
+  solver = Z3::Optimize.new        # same assert / satisfiable? / model
+  solver.assert(a + b >= 5)
+  solver.minimize(a * 3 + b)       # or solver.maximize(...)
+
+All solutions
+
+  while solver.satisfiable?
+    value = solver.model[a].to_i
+    result << value
+    solver.assert(a != value)      # exclude it and ask again
+  end
+
+Try something temporarily
+
+  solver.push
+  solver.assert(a < 0)
+  solver.satisfiable?
+  solver.pop                       # drops everything since push
+
+Gotchas
+
+  - No lower bound means negative results are valid, add assert(a >= 0)
+  - A variable that is in no assert comes back as itself, not as a number
+  - Irrational Real results print rounded with a question mark: "1.4142135623?"
+
+=end
