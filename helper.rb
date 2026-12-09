@@ -2807,6 +2807,7 @@ end
 
 BigDecimal.limit(100)
 
+DIR_CURRENT    = Vector.new(0, 0)
 DIR_UP         = Vector.new(0, -1)
 DIR_RIGHT      = Vector.new(1, 0)
 DIR_DOWN       = Vector.new(0, 1)
