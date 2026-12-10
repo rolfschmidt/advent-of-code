@@ -91,6 +91,7 @@ class Day09 < Helper
     total(map)
   end
 
+  # needed a hint
   def self.part2
     map = file.to_map
     blocked = {}

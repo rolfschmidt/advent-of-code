@@ -50,7 +50,7 @@ class Day21 < Helper
     ]
   end
 
-  # gave up on this
+  # needed a hint on this
   # had a nice idea for warshall solution but couldnt even process the base grid
   # yoinked, props to https://www.reddit.com/r/adventofcode/comments/18nevo3/comment/keb6a53/
   def self.part2
