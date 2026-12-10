@@ -38,7 +38,7 @@ class Day13 < Helper
     end
   end
 
-  # needed a hint, props to https://www.reddit.com/r/adventofcode/comments/1hd4wda/comment/m1to61k/
+  # gave up, props to https://www.reddit.com/r/adventofcode/comments/1hd4wda/comment/m1to61k/
   def self.part2
     part1(true)
   end

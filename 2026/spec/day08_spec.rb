@@ -15,7 +15,7 @@ class Day08 < Helper
     seed[start - 1, len]
   end
 
-  # needed a hint, no math skills
+  # gave up, no math skills
   def self.part2
     check_file = file
 

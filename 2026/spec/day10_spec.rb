@@ -37,8 +37,7 @@ class Day10 < Helper
       starts = map.select_value('@').keys.sort_by { _1.x }
       stops = map.select_value('S').keys.sort_by { _1.x }
 
-      dists = {}
-      map.reject_value('#').keys.each do |start_pos|
+      dists = Parallel.map(map.reject_value('#').keys) do |start_pos|
         skip_on = -> (map:, pos:, dir:, path:, seen:, data:) do
           next true if map[pos] == '#'
           false
@@ -46,8 +45,8 @@ class Day10 < Helper
 
         stop_pos = stops.find { _1.x >= start_pos.x }
 
-        dists[start_pos] = map.shortest_path(start_pos, stop_pos, skip_on: skip_on)[0] - 1
-      end
+        [start_pos, map.shortest_path(start_pos, stop_pos, skip_on: skip_on)[0] - 1]
+      end.to_h
 
       queue = Heap.new do |a, b|
         a[0] + a[1] < b[0] + b[1]

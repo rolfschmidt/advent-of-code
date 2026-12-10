@@ -64,7 +64,7 @@ class Day17 < Helper
     calc_prog(rega, regb, regc, prog).join(',')
   end
 
-  # needed a hint, props to https://github.com/ypisetsky/advent-of-code/blob/main/yr2024/day17.py
+  # gave up, props to https://github.com/ypisetsky/advent-of-code/blob/main/yr2024/day17.py
   def self.get_best_quine_input(program, cursor, sofar)
     (0...8).each do |candidate|
       if calc_prog(sofar * 8 + candidate, 0, 0, program) == program[cursor..-1]

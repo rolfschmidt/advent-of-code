@@ -7,7 +7,7 @@ class Day03 < Helper
     trees.squares.count
   end
 
-  # needed a hint, props to AI
+  # gave up, props to AI
   def self.part2
     trees.squares(rotate: true).count
   end

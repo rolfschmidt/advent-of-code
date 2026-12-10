@@ -37,7 +37,7 @@ class Day10 < Helper
     result
   end
 
-  # needed a hint, no math skills
+  # gave up, no math skills
   # yoinked, props to @firetech, https://github.com/firetech/advent-of-code/blob/0fb1c0178b4b6250487f0a6fbf0191e4331471e4/2025/10/factory_z3.rb
   def self.part2
     result = 0

@@ -12,7 +12,7 @@ class Day09 < Helper
     [p0, p1].max <= [e0, e1].min || [p0, p1].min >= [e0, e1].max
   end
 
-  # needed a hint, no math skills
+  # gave up, no math skills
   # yoinked, props to @Turilas, https://www.reddit.com/r/adventofcode/comments/1phywvn/comment/nt6f5fa
   def self.part2
     edges = file.lines.map(&:ints).map(&:to_vec)

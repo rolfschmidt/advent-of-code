@@ -37,7 +37,7 @@ class Day24 < Helper
     solution_range.cover?(intersection_y)
   end
 
-  # needed a hint, no math skills
+  # gave up, no math skills
   # team solution, props to @jingchan (big thx).
   def self.part1
     stones.combination(2).sum do |s1, s2|
@@ -168,7 +168,7 @@ class Day24 < Helper
     retry
   end
 
-  # needed a hint, no math skills
+  # gave up, no math skills
   # team solution, props to @jingchan (big thx).
   def self.part2
     guess = mass_guess
