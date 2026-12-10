@@ -44,45 +44,47 @@ class Day09 < Helper
     nil
   end
 
+  def self.connected?(map, pos, dir)
+    directs[map[pos + dir]]&.include?(DIRS_OPPOSITE[dir])
+  end
+
+  def self.open_dirs(map, blocked, pos)
+    DIRS_PLUS.select do |dir|
+      next false if blocked[[pos, dir]]
+
+      map[pos + dir] == '.' || connected?(map, pos, dir)
+    end
+  end
+
+  def self.other_end(map, pos)
+    dirs = DIRS_PLUS.select { |dir| connected?(map, pos, dir) }
+    return if dirs.size != 1
+
+    dir = dirs.first
+    pos += dir
+    while map[pos] != '.'
+      dir = (directs[map[pos]] - [DIRS_OPPOSITE[dir]]).first
+      pos += dir
+    end
+
+    pos
+  end
+
   def self.part1
     map = file.to_map
 
-    check = map.select_value('.').keys
+    check = map.select_value('.').keys.to_set
     while_stable do
       check.clone.each do |pos|
-        left_open  = ['.', 'F', 'L', '-'].include?(map[pos + DIR_LEFT])
-        right_open = ['.', '7', 'J', '-'].include?(map[pos + DIR_RIGHT])
-        up_open    = ['.', 'F', '|', '7'].include?(map[pos + DIR_UP])
-        down_open  = ['.', '|', 'J', 'L'].include?(map[pos + DIR_DOWN])
+        char = find_direct(map, pos)
 
-        direct_char = find_direct(map, pos)
-        if direct_char
-          map[pos] = direct_char
-          check -= [pos]
-          stable
-          next
-        end
+        dirs = open_dirs(map, {}, pos)
+        char ||= directs.keys.find { |key| (directs[key] - dirs).blank? } if dirs.size == 2
+        next if !char
 
-        free_dirs = left_open.to_i + right_open.to_i + up_open.to_i + down_open.to_i
-        if free_dirs == 2
-          if left_open && right_open
-            map[pos] = '-'
-          elsif up_open && down_open
-            map[pos] = '|'
-          elsif left_open && up_open
-            map[pos] = 'J'
-          elsif left_open && down_open
-            map[pos] = '7'
-          elsif right_open && up_open
-            map[pos] = 'L'
-          elsif right_open && down_open
-            map[pos] = 'F'
-          end
-
-          check -= [pos]
-          stable
-          next
-        end
+        map[pos] = char
+        check.delete(pos)
+        stable
       end
     end
 
@@ -90,13 +92,42 @@ class Day09 < Helper
   end
 
   def self.part2
-    part1
+    map = file.to_map
+    blocked = {}
+
+    while_stable do
+      damaged = map.select_value('.').keys
+
+      damaged.each do |pos|
+        char = find_direct(map, pos)
+
+        dirs = open_dirs(map, blocked, pos)
+        char ||= directs.keys.find { |key| (directs[key] - dirs).blank? } if dirs.size == 2
+        next if !char
+
+        map[pos] = char
+        stable
+      end
+
+      damaged = map.select_value('.').keys
+      next if damaged.size == 2
+
+      damaged.each do |pos|
+        other = other_end(map, pos)
+        next if !other
+
+        dir = other - pos
+        next if DIRS_PLUS.exclude?(dir) || blocked[[pos, dir]]
+
+        blocked[[pos, dir]] = true
+        blocked[[other, DIRS_OPPOSITE[dir]]] = true
+        stable
+      end
+    end
+
+    total(map)
   end
 end
-
-puts Day09.part1
-# puts Day09.part2
-return
 
 RSpec.describe "Day09" do
   it "does part 1" do
@@ -104,6 +135,6 @@ RSpec.describe "Day09" do
   end
 
   it "does part 2" do
-    expect(Day09.part2).to eq(100)
+    expect(Day09.part2).to eq(8780638291)
   end
 end
