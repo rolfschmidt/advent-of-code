@@ -2,7 +2,7 @@ class Day12 < Helper
   def self.rooms
     @rooms ||= begin
       result = {}
-      file_test.split("\n\n\n").each do |room|
+      file.split("\n\n\n").each do |room|
         name, recursive, mundane = room.blocks
         name = name.scan(/\"([^"]+)\"/)[0][0]
 
@@ -15,60 +15,148 @@ class Day12 < Helper
     end
   end
 
-  def self.expand(map, mode)
-    xsize = rooms['T'][:recursive].maxx + 1
-    ysize = rooms['T'][:recursive].maxy + 1
+  def self.room_size
+    rooms['T'][:mundane].maxx + 1
+  end
 
-    new_map = {}
-    (map.miny..map.maxy).each do |my|
-      (map.minx..map.maxx).each do |mx|
-        pmap = rooms[map[Vector.new(mx, my)]][mode]
-        (pmap.miny..pmap.maxy).each do |pmy|
-          (pmap.minx..pmap.maxx).each do |pmx|
-            raise if !pmap[Vector.new(pmx, pmy)]
+  def self.dists(map)
+    @dists ||= {}
+    @dists[map] ||= begin
+      locations = map.keys.select do |pos|
+        (pos.x == 0 || pos.x == map.maxx || pos.y == 0 || pos.y == map.maxy) && map[pos] == '.'
+      end
 
-            new_map[Vector.new((mx * xsize) + pmx, (my * ysize) + pmy)] = pmap[Vector.new(pmx, pmy)]
+      result = {}
+      locations.combination(2).each do |from, to|
+        skip_on = -> (map:, pos:, dir:, path:, seen:, data:) do
+          next true if map[pos] == '#'
+          false
+        end
+
+        shortest, shortest_path, shortest_seen, cost_min = map.shortest_path(from, to, skip_on: skip_on)
+        next if !shortest
+
+        result[[from, to]] = shortest - 1
+        result[[to, from]] = shortest - 1
+      end
+
+      result
+    end
+  end
+
+  def self.room_dists(key, level)
+    return dists(rooms[key][:mundane]) if level == 0
+
+    @room_dists ||= {}
+    @room_dists[[key, level]] ||= begin
+      size  = room_size**level
+      edges = {}
+      exits = {}
+
+      # 1. connect the doors of all small rooms
+      rooms_with_jumps = jumps(rooms[key][:recursive], level - 1)
+      outside          = rooms_with_jumps.delete(:exits)
+      rooms_with_jumps.each do |room, dirs|
+        dirs.each do |dir, targets|
+          targets.each do |(from, to), steps|
+            from_door = room * size + from
+            to_door   = room * size + to
+            next_door = to_door + dir
+
+            edges[from_door] ||= {}
+            edges[from_door][next_door] = steps
+            exits[next_door] = to_door if outside[room + dir]
           end
         end
       end
+
+      # 2. shortest way from every outer door to the other outer doors
+      result = {}
+      exits.values.each do |start|
+        todo = { start => 0 }
+        done = {}
+        while todo.present?
+          door, steps = todo.min_by { |_, value| value }
+          todo.delete(door)
+          done[door] = steps
+
+          if exits[door]
+            # -1 because the step out of the room does not count
+            result[[start, exits[door]]] = steps - 1 if exits[door] != start
+            next
+          end
+
+          (edges[door] || {}).each do |next_door, cost|
+            next if done[next_door]
+
+            todo[next_door] = [todo[next_door], steps + cost].compact.min
+          end
+        end
+      end
+      result
     end
-    new_map
   end
 
+  def self.jumps(map, level = 0)
+    result = {}
+
+    example_map = rooms['T'][:mundane]
+    pos_map = if level == 0
+                {
+                  DIR_LEFT => [Vector.new(0, example_map.maxy / 2)],
+                  DIR_RIGHT => [Vector.new(example_map.maxx, example_map.maxy / 2)],
+                  DIR_UP => [Vector.new(example_map.maxx / 2, 0)],
+                  DIR_DOWN => [Vector.new(example_map.maxx / 2, example_map.maxy)],
+                }
+              else
+                doors = rooms.keys.flat_map { |key| room_dists(key, level).keys.flatten }.uniq
+                max   = room_size**(level + 1) - 1
+                {
+                  DIR_LEFT => doors.select { |pos| pos.x == 0 },
+                  DIR_RIGHT => doors.select { |pos| pos.x == max },
+                  DIR_UP => doors.select { |pos| pos.y == 0 },
+                  DIR_DOWN => doors.select { |pos| pos.y == max },
+                }
+              end
+
+    result = { :exits => {} }
+    map.keys.each do |room|
+      DIRS_PLUS.each do |dir|
+        if !map[room + dir]
+          result[:exits][room + dir] = true
+        end
+
+        from_dists = room_dists(map[room], level)
+        next if from_dists.blank?
+
+        targets = from_dists.select do |key, value|
+          next if !pos_map[dir].include?(key[1])
+          true
+        end
+        next if targets.blank?
+
+        result[room] ||= {}
+        result[room][dir] = targets.transform_values { |steps| steps + 1 }
+      end
+    end
+    result
+  end
+
+  # gave up
   def self.part1
-    base = rooms['T'][:recursive]
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :recursive)
-    # base = expand(base, :mundane)
+    # 8 expansions + the first map
+    level = 9
+    right = room_size**(level + 1) - 1
 
-    # File.write('test.txt', base)
-    puts 'done'
-
-
-    0
-  end
-
-  def self.part2
-    part1
+    ways = room_dists('T', level).select do |(from, to), _steps|
+      from.x == 0 && to.x == right
+    end
+    ways.values.min
   end
 end
 
-puts Day12.part1
-# puts Day12.part2
-return
-
 RSpec.describe "Day12" do
   it "does part 1" do
-    expect(Day12.part1).to eq(100)
-  end
-
-  it "does part 2" do
-    expect(Day12.part2).to eq(100)
+    expect(Day12.part1).to eq(885753094264864)
   end
 end
